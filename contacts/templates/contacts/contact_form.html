@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #dceeff 0%, #f5f9ff 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .form-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    padding: 2.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .form-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+
+  .gradient-header {
+    background: linear-gradient(90deg, #0d47a1, #1976d2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 700;
+  }
+
+  .form-floating input, 
+  .form-floating textarea {
+    border-radius: 12px;
+    border: 1px solid #ced4da;
+    padding: 1rem;
+    height: auto;
+  }
+  .form-floating input:focus, 
+  .form-floating textarea:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 0.2rem rgba(25,118,210,.25);
+  }
+
+  .btn-custom {
+    background: #1976d2;
+    color: white;
+    font-weight: 500;
+    border-radius: 12px;
+    padding: 0.6rem 1.8rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-custom:hover {
+    background: #0d47a1;
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    border-radius: 12px;
+    padding: 0.6rem 1.8rem;
+  }
+</style>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="form-card">
+        <h2 class="gradient-header">{% if object %}Edit{% else %}Add{% endif %} Contact</h2>
+        <form method="post">
+          {% csrf_token %}
+
+          <!-- Clean floating form fields -->
+          {% for field in form %}
+            <div class="form-floating mb-3">
+              {{ field|add_class:"form-control" }}
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            </div>
+          {% endfor %}
+
+          <div class="d-flex justify-content-between mt-4">
+            <button type="submit" class="btn btn-custom">
+              <i class="bi bi-save"></i> Save
+            </button>
+            <a href="{% url 'contacts:contact_list' %}" class="btn btn-secondary">
+              <i class="bi bi-x-circle"></i> Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(135deg, #dceeff 0%, #f5f9ff 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .detail-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    padding: 2rem;
+    margin-top: 2rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .detail-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+
+  .contact-header {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #0d47a1, #1976d2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .info-card {
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+
+  .phone-card { background-color: #e8faff; }
+  .email-card { background-color: #ffe8e8; }
+  .address-card { background-color: #eaf7e8; }
+
+  .btn-group {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary, .btn-danger, .btn-secondary {
+    border-radius: 12px;
+    padding: 0.5rem 1.5rem;
+    transition: transform 0.2s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); background-color: #0d47a1; }
+  .btn-danger:hover { transform: translateY(-2px); background-color: #b71c1c; }
+  .btn-secondary:hover { transform: translateY(-2px); background-color: #495057; color: white; }
+</style>
+
+<div class="container">
+  <div class="detail-card">
+    <h2 class="contact-header">{{ contact.name }}</h2>
+
+    <div class="info-card phone-card">
+      <strong>Phone:</strong> {{ contact.phone }}
+    </div>
+    <div class="info-card email-card">
+      <strong>Email:</strong> {{ contact.email }}
+    </div>
+    {% if contact.address %}
+      <div class="info-card address-card">
+        <strong>Address:</strong> {{ contact.address }}
+      </div>
+    {% endif %}
+
+    <div class="btn-group">
+      <a href="{% url 'contacts:contact_edit' contact.id %}" class="btn btn-primary">
+        <i class="bi bi-pencil-square"></i> Edit
+      </a>
+      <form method="post" action="{% url 'contacts:contact_delete' contact.id %}" style="display:inline;">{% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+        <i class="bi bi-trash"></i> Delete
+        </button>
+      </form>
+      </a>
+      <a href="{% url 'contacts:contact_list' %}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
